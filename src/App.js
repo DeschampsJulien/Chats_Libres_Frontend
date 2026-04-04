@@ -1,19 +1,26 @@
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import Home from "./pages/Home";
+import Location from "./pages/Location";
 import Members from "./pages/Members";
 
 function App() {
   return (
     <BrowserRouter>
-      <nav className="navbar navbar-dark bg-dark p-3">
-        <Link to="/" className="text-white me-3">Home</Link>
-        <Link to="/members" className="text-white">Members</Link>
-      </nav>
+      <div className="app-shell">
+        <Navbar />
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/members" element={<Members />} />
-      </Routes>
+        <main className="app-content">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/location" element={<Location />} />
+            <Route path="/members" element={<Members />} />
+          </Routes>
+        </main>
+
+        <Footer />
+      </div>
     </BrowserRouter>
   );
 }
